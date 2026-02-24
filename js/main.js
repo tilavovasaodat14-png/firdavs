@@ -37,11 +37,12 @@ let renderUserData = (user) => {
 
 let searchUser = () => {
     let username = searchInput.value.trim();
-    if (!username) return;
+    if (username) {
 
     userCard.style.display = 'none';
     notFound.style.display = 'none';
     loader.style.display = 'block';
+    }
 
     fetch(`https://api.github.com/users/${username}`)
         .then(response => response.json())
